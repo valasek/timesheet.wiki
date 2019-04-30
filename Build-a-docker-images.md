@@ -16,7 +16,7 @@ sudo docker run --name pg-docker -e POSTGRES_USER=timesheet -e POSTGRES_PASSWORD
 # Save and Import images on another machine
 ``` bash
 # save images
-docker save -o ./postgres.tar postgres:latest
+docker save -o ./db.tar postgres:latest
 docker save -o ./server.tar timesheet_server:latest
 # copy to target machine
 # load images
