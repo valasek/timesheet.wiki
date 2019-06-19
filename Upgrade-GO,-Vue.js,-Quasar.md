@@ -11,6 +11,14 @@ or
 
 2. Manually change new package versions in go.mod. Alternatively, delete the content of go.mod `required` section, run `go get -u all` and run `go mod tidy`
 
+# Upgrade Quasar
+`cd client`
+
+`quasar upgrade`
+will list all packages which can be upgraded
+
+`quasar upgrade -i`
+will do the upgrade
 
 # Upgrade Vue
 `cd client`
