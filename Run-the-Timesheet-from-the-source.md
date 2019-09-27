@@ -14,23 +14,45 @@ cd $GOPATH/src/github.com/valasek/timesheet
 
 **Add private configuration files**
 
-``` bash
+Create config file `./client/.quasar.env.json` with the following content:
 
-# create vue config file `./client/.quasar.env.json`
-
+``` json
+{
+  "development": {
+    "ENV_TYPE": "Running Development",
+    "ENV_DEV": "development",
+    "APP_DOMAIN": "localhost",
+    "APP_PORT": "3000",
+    "APP_TYPE": "Version for Academic and Non-Profit Organizations",
+    "APP_LOGO": "logo-custom.png"
+  },
+  "production-<client>": {
+    "ENV_TYPE": "Running Production <client-name>",
+    "ENV_PROD": "production-<client-name>",
+    "APP_DOMAIN": "<IP>,
+    "APP_PORT": "<PORT>",
+    "APP_TYPE": "",
+    "APP_LOGO": "logo-<client>.png"
+  },
+  "production-cloud": {
+    "ENV_TYPE": "Running Production Cloud",
+    "ENV_PROD": "production-cloud",
+    "APP_DOMAIN": "timesheet.simplesw.net",
+    "APP_PORT": "8080",
+    "APP_TYPE": "Version for Academic and Non-Profit Organizations",
+    "APP_LOGO": "logo-custom.png"
+  }
+}
 ```
 
+**Set up a client configuration file** - optional - if you need to
 
-**Set up client-specific configuration files** - if you need to
-logo - `./client/src/statics/logo-<client>.png`
-servercon
-
-
-./server/timesheet-dataarch.yaml - each per each configuration
-```
+- update/add <client> section in `./client/.quasar.env.json`
+- add logo - `./client/src/statics/logo-<client>.png`
+- add server config `./server/timesheet-<client>.yaml - each per each configuration
 
 
-**Edit dockerfile** to indicate for which client you are building for
+**Edit dockerfile** to indicate for which client you are building for. Default - cloud.
 
 ``` bash
 COPY ./server/timesheet-<client>.yaml /timesheet.yaml
@@ -54,9 +76,9 @@ go run timesheet.go server
 
 Install node
 
-Install npm a yarn yarn (I recommend to use npm for all global packages and yarn for all local packages)
+Install npm a yarn - I recommend to use npm for all global packages and yarn for all local packages
 
-[Install QUasar Framework](https://quasar.dev/quasar-cli/installation)
+[Install Quasar Framework](https://quasar.dev/quasar-cli/installation)
 
 
 **Start the server and client locally**
